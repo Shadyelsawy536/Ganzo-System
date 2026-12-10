@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Download, Eye, Plus, Printer, Search, ShoppingBag, TrendingUp, Wallet, X } from 'lucide-react';
+import { CalendarDays, Download, Eye, Plus, Printer, Search, ShoppingBag, TrendingUp, X } from 'lucide-react';
 
 type Sale={id:string;customer:string;date:string;time:string;branch:string;channel:string;payment:string;total:number;status:'مكتملة'|'قيد التجهيز'|'ملغاة'|'مسودة'};
 const initial:Sale[]=[
