@@ -8,6 +8,7 @@ import InventoryPage from './InventoryPage';
 import RecipesPage from './RecipesPage';
 import CostProfitabilityPage from './CostProfitabilityPage';
 import SuppliersPage from './SuppliersPage';
+import EmployeesPage from './EmployeesPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
@@ -137,7 +138,7 @@ function App() {
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
