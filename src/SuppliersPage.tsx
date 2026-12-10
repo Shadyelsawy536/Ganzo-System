@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download, Eye, Plus, Printer, Search, Users, Wallet, AlertCircle, X, Phone, Mail, MapPin, CreditCard, FileText } from 'lucide-react';
+import { Download, Eye, Plus, Printer, Search, AlertCircle, X, Phone, Mail, MapPin, FileText } from 'lucide-react';
 
 type Supplier={id:string;name:string;category:string;contact:string;phone:string;email:string;address:string;tax:string;opening:number;terms:string;notes:string;status:'نشط'|'موقوف';};
 type Invoice={id:string;supplierId:string;date:string;due:string;branch:string;total:number;paid:number;};
@@ -29,9 +29,8 @@ export default function SuppliersPage(){
  const [selected,setSelected]=useState<Supplier|null>(null),[showAdd,setShowAdd]=useState(false),[showPayment,setShowPayment]=useState(false);
  const [form,setForm]=useState({name:'',category:'مواد غذائية',contact:'',phone:'',email:'',address:'',tax:'',opening:'0',terms:'حسب الاتفاق',notes:''});
  const [pay,setPay]=useState({amount:'',date:'2026-12-10',method:'تحويل بنكي',note:''});
- const [invoiceBranch,setInvoiceBranch]=useState('كل الفروع');
  const balance=(s:Supplier)=>s.opening+invoices.filter(i=>i.supplierId===s.id).reduce((a,i)=>a+i.total-i.paid,0)-payments.filter(p=>p.supplierId===s.id).reduce((a,p)=>a+p.amount,0);
- const filtered=useMemo(()=>suppliers.filter(s=>(category==='كل التصنيفات'||s.category===category)&&(status==='كل الحالات'||s.status===status)&&(balanceFilter==='كل الأرصدة'||(balanceFilter==='له مستحقات'&&balance(s)>0)||(balanceFilter==='رصيد دائن'&&balance(s)<0)||(balanceFilter==='بدون رصيد'&&balance(s)===0))&&((s.name+' '+s.id+' '+s.contact+' '+s.phone).toLowerCase().includes(query.trim().toLowerCase()))),[suppliers,invoices,payments,category,status,balanceFilter,query]);
+ const filtered=useMemo(()=>suppliers.filter(s=>(category==='كل التصنيفات'||s.category===category)&&(status==='كل الحالات'||s.status===status)&&(branch==='كل الفروع'||invoices.some(i=>i.supplierId===s.id&&i.branch===branch))&&(balanceFilter==='كل الأرصدة'||(balanceFilter==='له مستحقات'&&balance(s)>0)||(balanceFilter==='رصيد دائن'&&balance(s)<0)||(balanceFilter==='بدون رصيد'&&balance(s)===0))&&((s.name+' '+s.id+' '+s.contact+' '+s.phone).toLowerCase().includes(query.trim().toLowerCase()))),[suppliers,invoices,payments,category,status,balanceFilter,branch,query]);
  const totalDue=suppliers.reduce((n,s)=>n+Math.max(0,balance(s)),0);
  const addSupplier=()=>{if(!form.name.trim())return;const s:Supplier={...form,id:'SUP-'+String(1+Math.max(0,...suppliers.map(x=>Number(x.id.slice(4)) ))).padStart(3,'0'),opening:Number(form.opening)||0,status:'نشط'};setSuppliers(old=>[s,...old]);setSelected(s);setShowAdd(false);setForm({name:'',category:'مواد غذائية',contact:'',phone:'',email:'',address:'',tax:'',opening:'0',terms:'حسب الاتفاق',notes:''});};
  const addPayment=()=>{if(!selected||!Number(pay.amount)||Number(pay.amount)<=0)return;setPayments(old=>[{id:'PAY-'+String(42+old.length),supplierId:selected.id,date:pay.date,method:pay.method,amount:Number(pay.amount),note:pay.note},...old]);setShowPayment(false);setPay({amount:'',date:'2026-12-10',method:'تحويل بنكي',note:''});};
