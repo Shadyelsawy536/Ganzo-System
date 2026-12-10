@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Download, Eye, Plus, Search, Building2, Wrench, CalendarDays, TrendingDown, X, ClipboardList, FileText, AlertTriangle } from 'lucide-react';
+import { Download, Eye, Plus, Search, Building2, Wrench, TrendingDown, X, ClipboardList, FileText, AlertTriangle } from 'lucide-react';
 
 type AssetStatus='نشط'|'تحت الصيانة'|'مستبعد';
 type Asset={id:string;name:string;category:string;branch:string;location:string;purchaseDate:string;cost:number;salvage:number;life:number;method:'القسط الثابت'|'القسط المتناقص';status:AssetStatus;serial:string;notes:string};
@@ -18,8 +18,8 @@ const seedMaintenance:Maintenance[]=[
 ];
 const fmt=(n:number)=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}).format(n)+' ج.م';
 const branches=['كل الفروع','الفرع الرئيسي','فرع المعادي','فرع التجمع'];
-const depreciated=(a:Asset)=>Math.min(Math.max(0,a.cost-a.salvage),Math.max(0,(a.cost-a.salvage)/a.life*Math.max(0,Math.min(a.life,(new Date('2026-12-10').getTime()-new Date(a.purchaseDate).getTime())/(365.25*86400000)))));
-const annual=(a:Asset)=>a.method==='القسط الثابت'?(a.cost-a.salvage)/a.life:(a.cost/a.life);
+const elapsed=(a:Asset)=>Math.max(0,Math.min(a.life,(new Date('2026-12-10').getTime()-new Date(a.purchaseDate).getTime())/(365.25*86400000)));\nconst depreciated=(a:Asset)=>{const years=elapsed(a),base=Math.max(0,a.cost-a.salvage);if(a.method==='القسط الثابت')return Math.min(base,base/a.life*years);const rate=Math.min(1,2/a.life);return Math.min(base,a.cost*(1-Math.pow(1-rate,years)));};
+const annual=(a:Asset)=>a.method==='القسط الثابت'?(a.cost-a.salvage)/a.life:Math.min(Math.max(0,a.cost-depreciated(a)-a.salvage),(a.cost-depreciated(a))*Math.min(1,2/a.life));
 export default function FixedAssetsPage(){
  const [assets,setAssets]=useState(seed),[maintenance,setMaintenance]=useState(seedMaintenance);
  const [query,setQuery]=useState(''),[category,setCategory]=useState('كل التصنيفات'),[branch,setBranch]=useState('كل الفروع'),[status,setStatus]=useState('كل الحالات');
@@ -29,7 +29,7 @@ export default function FixedAssetsPage(){
  const [mForm,setMForm]=useState({assetId:seed[0].id,date:'2026-12-10',type:'صيانة دورية',cost:'0',vendor:'',note:'',status:'مكتمل' as Maintenance['status']});
  const filtered=useMemo(()=>assets.filter(a=>(category==='كل التصنيفات'||a.category===category)&&(branch==='كل الفروع'||a.branch===branch)&&(status==='كل الحالات'||a.status===status)&&(a.name+' '+a.id+' '+a.serial).toLowerCase().includes(query.trim().toLowerCase())),[assets,category,branch,status,query]);
  const active=assets.filter(a=>a.status!=='مستبعد'),gross=active.reduce((s,a)=>s+a.cost,0),accum=active.reduce((s,a)=>s+depreciated(a),0),net=gross-accum,annualDep=active.reduce((s,a)=>s+annual(a),0);
- const addAsset=()=>{if(!form.name.trim()||Number(form.cost)<=0||Number(form.life)<=0)return;const a:Asset={...form,id:'AST-'+String(assets.length+1).padStart(4,'0'),cost:Number(form.cost),salvage:Number(form.salvage)||0,life:Number(form.life),status:'نشط'};setAssets(old=>[a,...old]);setSelected(a);setModal(null);setForm({name:'',category:'معدات مطبخ',branch:'الفرع الرئيسي',location:'',purchaseDate:'2026-12-10',cost:'0',salvage:'0',life:'5',method:'القسط الثابت',serial:'',notes:''});};
+ const addAsset=()=>{if(!form.name.trim()||Number(form.cost)<=0||Number(form.life)<=0||Number(form.salvage)>Number(form.cost))return;const a:Asset={...form,id:'AST-'+String(assets.length+1).padStart(4,'0'),cost:Number(form.cost),salvage:Number(form.salvage)||0,life:Number(form.life),status:'نشط'};setAssets(old=>[a,...old]);setSelected(a);setModal(null);setForm({name:'',category:'معدات مطبخ',branch:'الفرع الرئيسي',location:'',purchaseDate:'2026-12-10',cost:'0',salvage:'0',life:'5',method:'القسط الثابت',serial:'',notes:''});};
  const addMaintenance=()=>{if(!mForm.assetId)return;const m:Maintenance={...mForm,id:'MNT-'+String(105+maintenance.length).padStart(4,'0'),cost:Number(mForm.cost)||0};setMaintenance(old=>[m,...old]);setModal(null);setMForm({...mForm,cost:'0',vendor:'',note:''});};
  const exportCsv=()=>{const rows=[['كود الأصل','الأصل','التصنيف','الفرع','تاريخ الشراء','التكلفة','القيمة التخريدية','العمر الإنتاجي','طريقة الإهلاك','مجمع الإهلاك','صافي القيمة الدفترية','الحالة'],...filtered.map(a=>[a.id,a.name,a.category,a.branch,a.purchaseDate,a.cost,a.salvage,a.life,a.method,Math.round(depreciated(a)),Math.round(a.cost-depreciated(a)),a.status])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const link=document.createElement('a');link.href=url;link.download='ganzo-fixed-assets-demo.csv';link.click();URL.revokeObjectURL(url);};
  const assetName=(id:string)=>assets.find(a=>a.id===id)?.name||id;
