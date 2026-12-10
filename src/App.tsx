@@ -20,6 +20,7 @@ import WastePage from './WastePage';
 import SupplierPricePage from './SupplierPricePage';
 import LaborCostPage from './LaborCostPage';
 import UsersRolesPage from './UsersRolesPage';
+import RestaurantBranchesPage from './RestaurantBranchesPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
@@ -52,6 +53,7 @@ const navItems: NavItem[] = [
   { label: 'تحليل تكلفة العمالة', icon: ChartNoAxesCombined, group: 'التحليل والتقارير' },
   { label: 'الموظفون والمرتبات', icon: Users, group: 'الإدارة' },
   { label: 'المستخدمون والصلاحيات', icon: ShieldCheck, group: 'الإدارة' },
+  { label: 'إدارة المطاعم والفروع', icon: Building2, group: 'الإدارة' },
   { label: 'التقارير', icon: FileText, group: 'التحليل والتقارير' },
 ];
 
@@ -159,7 +161,7 @@ function App() {
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'دفتر الأستاذ العام' ? <GeneralLedgerPage /> : active === 'القوائم المالية' ? <FinancialStatementsPage /> : active === 'الأصول الثابتة' ? <FixedAssetsPage /> : active === 'الموازنات والتخطيط' ? <BudgetsPage /> : active === 'الخزائن والبنوك' ? <CashBankPage /> : active === 'العملاء والمستحقات' ? <CustomersPage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الهالك والصلاحية' ? <WastePage /> : active === 'مقارنة أسعار الموردين' ? <SupplierPricePage /> : active === 'تحليل تكلفة العمالة' ? <LaborCostPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'المستخدمون والصلاحيات' ? <UsersRolesPage /> : active === 'التقارير' ? <ReportsPage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'دفتر الأستاذ العام' ? <GeneralLedgerPage /> : active === 'القوائم المالية' ? <FinancialStatementsPage /> : active === 'الأصول الثابتة' ? <FixedAssetsPage /> : active === 'الموازنات والتخطيط' ? <BudgetsPage /> : active === 'الخزائن والبنوك' ? <CashBankPage /> : active === 'العملاء والمستحقات' ? <CustomersPage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الهالك والصلاحية' ? <WastePage /> : active === 'مقارنة أسعار الموردين' ? <SupplierPricePage /> : active === 'تحليل تكلفة العمالة' ? <LaborCostPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'المستخدمون والصلاحيات' ? <UsersRolesPage /> : active === 'إدارة المطاعم والفروع' ? <RestaurantBranchesPage /> : active === 'التقارير' ? <ReportsPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
