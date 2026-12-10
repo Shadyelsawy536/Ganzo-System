@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {BookOpen,CalendarDays,Download,Eye,Filter,Printer,Search,SlidersHorizontal,X,ArrowDownLeft,ArrowUpLeft,CheckCircle2,AlertCircle} from 'lucide-react';
+import {Download,Eye,Printer,Search,SlidersHorizontal,X,AlertCircle} from 'lucide-react';
 type Entry={id:string;date:string;time:string;account:string;code:string;description:string;source:string;document:string;branch:string;restaurant:string;debit:number;credit:number;status:'مرحل'|'مسودة'|'بانتظار المراجعة';reference:string};
 const accounts=[
 {code:'111001',name:'الخزينة الرئيسية',nature:'مدين',opening:55000},
