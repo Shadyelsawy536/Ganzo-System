@@ -14,7 +14,7 @@ const seed:Row[] = [
  {code:'4',name:'الإيرادات',group:'إيرادات',level:0,obD:0,obC:0,movD:0,movC:0},
  {code:'4100',name:'إيرادات المبيعات',group:'إيرادات',level:1,parent:'4',obD:0,obC:0,movD:0,movC:285000},
  {code:'5',name:'المصروفات',group:'مصروفات',level:0,obD:0,obC:0,movD:0,movC:0},
- {code:'5100',name:'تكلفة المبيعات',group:'مصروفات',level:1,parent:'5',obD:0,obC:0,movD:110000,movC:0},
+ {code:'5100',name:'تكلفة المبيعات',group:'مصروفات',level:1,parent:'5',obD:0,obC:0,movD:231500,movC:0},
  {code:'5200',name:'مصروفات التشغيل',group:'مصروفات',level:1,parent:'5',obD:0,obC:0,movD:35000,movC:0},
 ];
 const money=(v:number)=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}).format(v);
