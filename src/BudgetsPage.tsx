@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowDownRight, ArrowUpLeft, CalendarDays, Check, Download, Plus, Search, Target, TrendingDown, TrendingUp, Wallet, X } from 'lucide-react';
+import { AlertTriangle, CalendarDays, Check, Download, Plus, Search, Target, TrendingDown, TrendingUp, Wallet, X } from 'lucide-react';
 
 type Budget = { id:string; name:string; category:string; branch:string; period:string; planned:number; actual:number; owner:string; note:string; status:'معتمد'|'مسودة' };
 const seed:Budget[] = [
