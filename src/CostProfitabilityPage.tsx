@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, BarChart3, CalendarDays, Download, Filter, Flame, Info, Package, Search, TrendingDown, TrendingUp, Utensils, Wallet } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowUpRight, BarChart3, Download, Flame, Info, Package, Search, TrendingUp, Utensils, Wallet } from 'lucide-react';
 
 type CostItem = {name:string;category:string;theoretical:number;actual:number;unit:string;unitCost:number;opening:number;purchases:number;closing:number;waste:number};
 type MenuItem = {name:string;category:string;sold:number;revenue:number;recipeCost:number};
