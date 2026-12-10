@@ -10,11 +10,12 @@ import CostProfitabilityPage from './CostProfitabilityPage';
 import SuppliersPage from './SuppliersPage';
 import EmployeesPage from './EmployeesPage';
 import ReportsPage from './ReportsPage';
+import ExpensesPage from './ExpensesPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
   ChevronLeft, ChevronRight, CircleHelp, ClipboardList, CreditCard,
-  FileBarChart, FileText, Filter, Gauge, LayoutDashboard, LifeBuoy,
+  FileBarChart, FileText, Filter, Gauge, LayoutDashboard, LifeBuoy, Receipt,
   Menu, MoreHorizontal, Package, Plus, Search, Settings2, ShoppingCart,
   Store, TrendingDown, TrendingUp, Users, Wallet, X
 } from 'lucide-react';
@@ -25,6 +26,7 @@ const navItems: NavItem[] = [
   { label: 'اليومية', icon: BookOpen, group: 'الحسابات والمالية' },
   { label: 'دليل الحسابات', icon: ClipboardList, group: 'الحسابات والمالية' },
   { label: 'ميزان المراجعة', icon: FileBarChart, group: 'الحسابات والمالية' },
+  { label: 'المصروفات', icon: Receipt, group: 'الحسابات والمالية' },
   { label: 'المبيعات', icon: TrendingUp, group: 'التشغيل' },
   { label: 'المشتريات', icon: ShoppingCart, group: 'التشغيل' },
   { label: 'المخزون والجرد', icon: Boxes, group: 'التشغيل' },
@@ -139,7 +141,7 @@ function App() {
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'التقارير' ? <ReportsPage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'التقارير' ? <ReportsPage /> : active === 'المصروفات' ? <ExpensesPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
