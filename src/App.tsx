@@ -15,13 +15,14 @@ import CustomersPage from './CustomersPage';
 import GeneralLedgerPage from './GeneralLedgerPage';
 import FinancialStatementsPage from './FinancialStatementsPage';
 import FixedAssetsPage from './FixedAssetsPage';
+import BudgetsPage from './BudgetsPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
   ChevronLeft, ChevronRight, CircleHelp, ClipboardList, CreditCard,
   FileBarChart, FileText, Filter, Gauge, LayoutDashboard, LifeBuoy,
   Menu, MoreHorizontal, Package, Plus, Search, Settings2, ShoppingCart,
-  Store, TrendingDown, TrendingUp, Users, Wallet, X
+  Store, Target, TrendingDown, TrendingUp, Users, Wallet, X
 } from 'lucide-react';
 
 type NavItem = { label: string; icon: typeof LayoutDashboard; group: string };
@@ -33,6 +34,7 @@ const navItems: NavItem[] = [
   { label: 'دفتر الأستاذ العام', icon: BookOpen, group: 'الحسابات والمالية' },
   { label: 'القوائم المالية', icon: FileBarChart, group: 'الحسابات والمالية' },
   { label: 'الأصول الثابتة', icon: Building2, group: 'الحسابات والمالية' },
+  { label: 'الموازنات والتخطيط', icon: Target, group: 'الحسابات والمالية' },
   { label: 'الخزائن والبنوك', icon: Wallet, group: 'الحسابات والمالية' },
   { label: 'العملاء والمستحقات', icon: Users, group: 'الإدارة' },
   { label: 'المبيعات', icon: TrendingUp, group: 'التشغيل' },
@@ -149,7 +151,7 @@ function App() {
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'دفتر الأستاذ العام' ? <GeneralLedgerPage /> : active === 'القوائم المالية' ? <FinancialStatementsPage /> : active === 'الأصول الثابتة' ? <FixedAssetsPage /> : active === 'الخزائن والبنوك' ? <CashBankPage /> : active === 'العملاء والمستحقات' ? <CustomersPage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'التقارير' ? <ReportsPage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'دفتر الأستاذ العام' ? <GeneralLedgerPage /> : active === 'القوائم المالية' ? <FinancialStatementsPage /> : active === 'الأصول الثابتة' ? <FixedAssetsPage /> : active === 'الموازنات والتخطيط' ? <BudgetsPage /> : active === 'الخزائن والبنوك' ? <CashBankPage /> : active === 'العملاء والمستحقات' ? <CustomersPage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'التقارير' ? <ReportsPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
