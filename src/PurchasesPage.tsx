@@ -65,7 +65,7 @@ export default function PurchasesPage(){
   {modal&&<div className="modal-backdrop" onClick={()=>setModal(false)}><div className="journal-modal purchase-modal" onClick={e=>e.stopPropagation()}><div className="modal-heading"><div><h3>تسجيل فاتورة شراء</h3><p>أدخل بيانات الفاتورة والمبلغ المسدد لإنشاء سجل تجريبي.</p></div><button className="icon-btn" onClick={()=>setModal(false)}><X size={18}/></button></div>
    <div className="journal-form-grid">
     <label className="form-wide">اسم المورد<input value={supplier} onChange={e=>setSupplier(e.target.value)} placeholder="اسم المورد أو الشركة"/></label>
-    <label>رقم/تاريخ الفاتورة<input type="date" value={invoiceDate} onChange={e=>setInvoiceDate(e.target.value)}/></label>
+    <label>تاريخ الفاتورة<input type="date" value={invoiceDate} onChange={e=>setInvoiceDate(e.target.value)}/></label>
     <label>تاريخ الاستحقاق<input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)}/></label>
     <label>الفرع<select value={newBranch} onChange={e=>setNewBranch(e.target.value)}><option>الفرع الرئيسي</option><option>فرع المعادي</option><option>فرع التجمع</option></select></label>
     <label>طريقة الدفع<select value={newPayment} onChange={e=>setNewPayment(e.target.value)}><option>كاش</option><option>فيزا</option><option>تحويل بنكي</option><option>آجل</option></select></label>
