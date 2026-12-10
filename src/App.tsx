@@ -3,6 +3,7 @@ import JournalPage from './JournalPage';
 import ChartAccountsPage from './ChartAccountsPage';
 import TrialBalancePage from './TrialBalancePage';
 import SalesPage from './SalesPage';
+import PurchasesPage from './PurchasesPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
@@ -132,7 +133,7 @@ function App() {
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'المبيعات' ? <SalesPage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
