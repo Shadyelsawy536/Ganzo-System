@@ -73,7 +73,7 @@ export default function RecipesPage() {
   };
   const exportRecipes = () => {
     const rows=[['كود الوصفة','اسم المنتج','الفئة','الحالة','تكلفة الوصفة','تكلفة الحصة','سعر البيع'],...filtered.map(r=>[r.id,r.name,r.category,r.status,costOf(r).toFixed(2),portionCost(r).toFixed(2),r.sellingPrice.toFixed(2)])];
-    const csv='\uFEFF'+rows.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+    const csv='\uFEFF'+rows.map(row=>row.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const link=document.createElement('a');link.href=url;link.download='ganzo-recipes.csv';link.click();URL.revokeObjectURL(url);
   };
 
