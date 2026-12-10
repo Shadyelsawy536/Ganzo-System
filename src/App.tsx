@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import JournalPage from './JournalPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
@@ -128,6 +129,7 @@ function App() {
             </div>
           </div>
 
+          {active === 'اليومية' ? <JournalPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
@@ -196,6 +198,8 @@ function App() {
           </section>
 
           <footer className="page-footer"><span>© 2026 Ganzo. جميع الحقوق محفوظة.</span><span><CircleHelp size={14}/> مركز المساعدة <span className="footer-dot">•</span> الإصدار التجريبي 0.1</span></footer>
+          </>}
+
         </div>
       </main>
     </div>
