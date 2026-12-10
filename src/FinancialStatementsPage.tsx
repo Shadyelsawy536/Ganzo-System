@@ -11,16 +11,16 @@ const income = [
 ];
 const position = [
  {section:'الأصول المتداولة',rows:[['الخزائن والبنوك',150000],['العملاء وأوراق القبض',38500],['المخزون',92600],['مصروفات مدفوعة مقدمًا',7500]]},
- {section:'الأصول غير المتداولة',rows:[['الأثاث والتجهيزات',180000],['المعدات والأجهزة',245000],['مجمع الإهلاك',-42000]]},
+ {section:'الأصول غير المتداولة',rows:[['الأثاث والتجهيزات',180000],['المعدات والأجهزة',245000],['مجمع الإهلاك',-79500]]},
  {section:'الالتزامات المتداولة',rows:[['الموردون',-76500],['مصروفات مستحقة',-18400],['قروض قصيرة الأجل',-25000]]},
  {section:'حقوق الملكية',rows:[['رأس المال',-350000],['أرباح محتجزة',-164200]]}
 ];
 const cashRows = [
- {section:'التدفقات النقدية من الأنشطة التشغيلية',rows:[['صافي الربح',139300],['تسويات وإهلاكات',12500],['التغير في العملاء',-8200],['التغير في المخزون',-15400],['التغير في الموردين',9600]]},
+ {section:'التدفقات النقدية من الأنشطة التشغيلية',rows:[['صافي الربح',131300],['تسويات وإهلاكات',12500],['التغير في العملاء',-8200],['التغير في المخزون',-15400],['التغير في الموردين',9600]]},
  {section:'التدفقات النقدية من الأنشطة الاستثمارية',rows:[['شراء معدات وتجهيزات',-32000],['بيع أصل',6500]]},
  {section:'التدفقات النقدية من الأنشطة التمويلية',rows:[['زيادة رأس المال',25000],['سداد تمويل',-12000]]}
 ];
-const equityRows = [['رأس المال أول الفترة',325000],['إضافات رأس المال',25000],['مسحوبات الملاك',-12000],['صافي ربح الفترة',139300],['توزيعات أرباح',-18000]];
+const equityRows = [['حقوق الملكية أول الفترة',387900],['إضافات رأس المال',25000],['مسحوبات الملاك',-12000],['صافي ربح الفترة',131300],['توزيعات أرباح',-18000]];
 const tabs:{id:StatementTab;label:string;sub:string;icon:any}[]=[
  {id:'income',label:'قائمة الدخل',sub:'الإيرادات والمصروفات والنتيجة',icon:TrendingUp},
  {id:'position',label:'الميزانية العمومية',sub:'الأصول والالتزامات والملكية',icon:Scale},
@@ -66,7 +66,7 @@ export default function FinancialStatementsPage(){
    {tab==='income'?<><div><span>إجمالي الإيرادات</span><strong>{money(420000)}</strong></div><div><span>مجمل الربح</span><strong>{money(246600)}</strong></div><div><span>إجمالي المصروفات التشغيلية</span><strong>{money(115300)}</strong></div><div><span>صافي الربح</span><strong className="fs-positive">{money(netIncome)}</strong></div></>:
    tab==='position'?<><div><span>إجمالي الأصول</span><strong>{money(assets)}</strong></div><div><span>إجمالي الالتزامات</span><strong>{money(liabilities)}</strong></div><div><span>حقوق الملكية</span><strong>{money(equity)}</strong></div><div><span>فرق الموازنة</span><strong className="fs-positive">{money(Math.abs(assets-liabilities-equity))}</strong></div></>:
    tab==='cash'?<><div><span>صافي التشغيل</span><strong>{money(operating)}</strong></div><div><span>صافي الاستثمار</span><strong>{money(investing)}</strong></div><div><span>صافي التمويل</span><strong>{money(financing)}</strong></div><div><span>صافي التغير النقدي</span><strong className="fs-positive">{money(operating+investing+financing)}</strong></div></>:
-   <><div><span>حقوق الملكية أول الفترة</span><strong>{money(325000)}</strong></div><div><span>إضافات رأس المال</span><strong>{money(25000)}</strong></div><div><span>صافي ربح الفترة</span><strong>{money(139300)}</strong></div><div><span>حقوق الملكية آخر الفترة</span><strong className="fs-positive">{money(equityRows.reduce((s,r)=>s+Number(r[1]),0))}</strong></div></>}
+   <><div><span>حقوق الملكية أول الفترة</span><strong>{money(387900)}</strong></div><div><span>إضافات رأس المال</span><strong>{money(25000)}</strong></div><div><span>صافي ربح الفترة</span><strong>{money(131300)}</strong></div><div><span>حقوق الملكية آخر الفترة</span><strong className="fs-positive">{money(equityRows.reduce((s,r)=>s+Number(r[1]),0))}</strong></div></>}
   </div>
   <section className="panel fs-statement">
    <div className="fs-statement-title"><div><h3>{active.label}</h3><p>القيم بالجنيه المصري · {period}</p></div><span>مسودة للعرض</span></div>
