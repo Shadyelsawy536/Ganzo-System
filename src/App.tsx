@@ -11,6 +11,7 @@ import SuppliersPage from './SuppliersPage';
 import EmployeesPage from './EmployeesPage';
 import ReportsPage from './ReportsPage';
 import CashBankPage from './CashBankPage';
+import CustomersPage from './CustomersPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
@@ -27,6 +28,7 @@ const navItems: NavItem[] = [
   { label: 'دليل الحسابات', icon: ClipboardList, group: 'الحسابات والمالية' },
   { label: 'ميزان المراجعة', icon: FileBarChart, group: 'الحسابات والمالية' },
   { label: 'الخزائن والبنوك', icon: Wallet, group: 'الحسابات والمالية' },
+  { label: 'العملاء والمستحقات', icon: Users, group: 'الإدارة' },
   { label: 'المبيعات', icon: TrendingUp, group: 'التشغيل' },
   { label: 'المشتريات', icon: ShoppingCart, group: 'التشغيل' },
   { label: 'المخزون والجرد', icon: Boxes, group: 'التشغيل' },
@@ -141,7 +143,7 @@ function App() {
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'الخزائن والبنوك' ? <CashBankPage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'التقارير' ? <ReportsPage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'الخزائن والبنوك' ? <CashBankPage /> : active === 'العملاء والمستحقات' ? <CustomersPage /> : active === 'المبيعات' ? <SalesPage /> : active === 'المشتريات' ? <PurchasesPage /> : active === 'المخزون والجرد' ? <InventoryPage /> : active === 'الوصفات والتصنيع' ? <RecipesPage /> : active === 'التكلفة والربحية' ? <CostProfitabilityPage /> : active === 'الموردون' ? <SuppliersPage /> : active === 'الموظفون والمرتبات' ? <EmployeesPage /> : active === 'التقارير' ? <ReportsPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
