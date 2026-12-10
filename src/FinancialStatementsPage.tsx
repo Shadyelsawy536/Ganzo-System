@@ -35,13 +35,13 @@ export default function FinancialStatementsPage(){
  const [restaurant,setRestaurant]=useState('كل المطاعم');
  const [showNotes,setShowNotes]=useState(false);
  const active=tabs.find(t=>t.id===tab)!;
- const netIncome=useMemo(()=>income.reduce((s,g)=>s+g.rows.reduce((n,r)=>n+r[1],0),0),[]);
+ const netIncome=useMemo(()=>income.reduce((s,g)=>s+g.rows.reduce((n,r)=>n+Number(r[1]),0),0),[]);
  const assets=position.slice(0,2).reduce((s,g)=>s+g.rows.reduce((n,r)=>n+r[1],0),0);
- const liabilities=position[2].rows.reduce((s,r)=>s-r[1],0);
- const equity=position[3].rows.reduce((s,r)=>s-r[1],0);
- const operating=cashRows[0].rows.reduce((s,r)=>s+r[1],0);
- const investing=cashRows[1].rows.reduce((s,r)=>s+r[1],0);
- const financing=cashRows[2].rows.reduce((s,r)=>s+r[1],0);
+ const liabilities=position[2].rows.reduce((s,r)=>s-Number(r[1]),0);
+ const equity=position[3].rows.reduce((s,r)=>s-Number(r[1]),0);
+ const operating=cashRows[0].rows.reduce((s,r)=>s+Number(r[1]),0);
+ const investing=cashRows[1].rows.reduce((s,r)=>s+Number(r[1]),0);
+ const financing=cashRows[2].rows.reduce((s,r)=>s+Number(r[1]),0);
  const exportCsv=()=>{
   const groups=tab==='income'?income:tab==='position'?position:tab==='cash'?cashRows:[{section:'التغيرات في حقوق الملكية',rows:equityRows}];
   const rows=[['القسم','البند','المبلغ'],...groups.flatMap(g=>[['',g.section,''],...g.rows.map(r=>[g.section,r[0],r[1]])])];
