@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, CalendarClock, Check, Download, Package, Plus, Search, ShieldAlert, Trash2, TrendingDown, X } from 'lucide-react';
+import { AlertTriangle, CalendarClock, Check, Download, Package, Plus, Search, ShieldAlert, Trash2, X } from 'lucide-react';
 
 type WasteStatus='بانتظار الاعتماد'|'معتمد'|'مرفوض';
 type Waste={id:string;date:string;item:string;category:string;branch:string;quantity:number;unit:string;cost:number;reason:string;reportedBy:string;status:WasteStatus;note:string};
