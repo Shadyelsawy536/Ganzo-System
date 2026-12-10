@@ -4,7 +4,7 @@ import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Download, Printer
 type Row = { code:string; name:string; group:string; level:number; parent?:string; obD:number; obC:number; movD:number; movC:number };
 const seed:Row[] = [
  {code:'1',name:'الأصول',group:'أصول',level:0,obD:0,obC:0,movD:0,movC:0},
- {code:'1110',name:'النقدية وما في حكمها',group:'أصول',level:1,parent:'1',obD:150000,obC:0,movD:42500,movC:18000},
+ {code:'1110',name:'النقدية وما في حكمها',group:'أصول',level:1,parent:'1',obD:0,obC:0,movD:0,movC:0},
  {code:'111001',name:'الخزينة الرئيسية',group:'أصول',level:2,parent:'1110',obD:55000,obC:0,movD:22500,movC:8000},
  {code:'111002',name:'البنك',group:'أصول',level:2,parent:'1110',obD:95000,obC:0,movD:20000,movC:10000},
  {code:'1120',name:'العملاء والمدينون',group:'أصول',level:1,parent:'1',obD:30000,obC:0,movD:15000,movC:5000},
@@ -14,7 +14,7 @@ const seed:Row[] = [
  {code:'4',name:'الإيرادات',group:'إيرادات',level:0,obD:0,obC:0,movD:0,movC:0},
  {code:'4100',name:'إيرادات المبيعات',group:'إيرادات',level:1,parent:'4',obD:0,obC:0,movD:0,movC:285000},
  {code:'5',name:'المصروفات',group:'مصروفات',level:0,obD:0,obC:0,movD:0,movC:0},
- {code:'5100',name:'تكلفة المبيعات',group:'مصروفات',level:1,parent:'5',obD:0,obC:0,movD:231500,movC:0},
+ {code:'5100',name:'تكلفة المبيعات',group:'مصروفات',level:1,parent:'5',obD:0,obC:0,movD:231000,movC:0},
  {code:'5200',name:'مصروفات التشغيل',group:'مصروفات',level:1,parent:'5',obD:0,obC:0,movD:35000,movC:0},
 ];
 const money=(v:number)=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}).format(v);
