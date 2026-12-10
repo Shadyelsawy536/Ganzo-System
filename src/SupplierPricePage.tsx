@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, Download, Plus, Search, Scale, TrendingDown, TrendingUp, X, Package, CalendarDays } from 'lucide-react';
+import { Download, Plus, Search, Scale, TrendingDown, TrendingUp, X, Package } from 'lucide-react';
 
 type Quote={id:string;item:string;category:string;unit:string;supplier:string;price:number;date:string;branch:string;minQty:number;leadTime:number;notes:string};
 const seed:Quote[]=[
