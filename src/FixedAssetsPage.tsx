@@ -18,7 +18,8 @@ const seedMaintenance:Maintenance[]=[
 ];
 const fmt=(n:number)=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}).format(n)+' ج.م';
 const branches=['كل الفروع','الفرع الرئيسي','فرع المعادي','فرع التجمع'];
-const elapsed=(a:Asset)=>Math.max(0,Math.min(a.life,(new Date('2026-12-10').getTime()-new Date(a.purchaseDate).getTime())/(365.25*86400000)));\nconst depreciated=(a:Asset)=>{const years=elapsed(a),base=Math.max(0,a.cost-a.salvage);if(a.method==='القسط الثابت')return Math.min(base,base/a.life*years);const rate=Math.min(1,2/a.life);return Math.min(base,a.cost*(1-Math.pow(1-rate,years)));};
+const elapsed=(a:Asset)=>Math.max(0,Math.min(a.life,(new Date('2026-12-10').getTime()-new Date(a.purchaseDate).getTime())/(365.25*86400000)));
+const depreciated=(a:Asset)=>{const years=elapsed(a),base=Math.max(0,a.cost-a.salvage);if(a.method==='القسط الثابت')return Math.min(base,base/a.life*years);const rate=Math.min(1,2/a.life);return Math.min(base,a.cost*(1-Math.pow(1-rate,years)));};
 const annual=(a:Asset)=>a.method==='القسط الثابت'?(a.cost-a.salvage)/a.life:Math.min(Math.max(0,a.cost-depreciated(a)-a.salvage),(a.cost-depreciated(a))*Math.min(1,2/a.life));
 export default function FixedAssetsPage(){
  const [assets,setAssets]=useState(seed),[maintenance,setMaintenance]=useState(seedMaintenance);
