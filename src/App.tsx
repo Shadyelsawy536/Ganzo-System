@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import JournalPage from './JournalPage';
 import ChartAccountsPage from './ChartAccountsPage';
 import TrialBalancePage from './TrialBalancePage';
+import SalesPage from './SalesPage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
@@ -127,11 +128,11 @@ function App() {
             </div>
             <div className="heading-actions">
               <button className="btn btn-secondary"><CalendarDays size={16}/><span>10 ديسمبر 2026</span><ChevronDown size={14}/></button>
-              <button className="btn btn-primary" onClick={() => selectNav('اليومية')}><Plus size={17}/> قيد يومية جديد</button>
+              {active !== 'المبيعات' && <button className="btn btn-primary" onClick={() => selectNav('اليومية')}><Plus size={17}/> قيد يومية جديد</button>}
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : active === 'المبيعات' ? <SalesPage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
