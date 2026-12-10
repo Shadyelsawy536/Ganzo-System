@@ -11,11 +11,11 @@ const seed:Employee[]=[
 {id:'EMP-005',name:'يوسف إبراهيم',role:'مساعد شيف',department:'المطبخ',branch:'فرع المعادي',phone:'01098765432',email:'',startDate:'2024-09-10',salary:6500,allowance:400,status:'على رأس العمل',notes:''}
 ];
 const seedPayroll:Payroll[]=[
-{id:'PAYR-026',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-001',basic:12000,allowance:1500,deduction:500,net:13000,status:'مدفوع'},
-{id:'PAYR-026',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-002',basic:8500,allowance:500,deduction:0,net:9000,status:'مدفوع'},
-{id:'PAYR-026',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-003',basic:9500,allowance:700,deduction:250,net:9950,status:'مدفوع'},
-{id:'PAYR-026',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-004',basic:6000,allowance:300,deduction:0,net:6300,status:'مدفوع'},
-{id:'PAYR-026',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-005',basic:6500,allowance:400,deduction:150,net:6750,status:'مدفوع'}
+{id:'PAYR-026-001',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-001',basic:12000,allowance:1500,deduction:500,net:13000,status:'مدفوع'},
+{id:'PAYR-026-002',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-002',basic:8500,allowance:500,deduction:0,net:9000,status:'مدفوع'},
+{id:'PAYR-026-003',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-003',basic:9500,allowance:700,deduction:250,net:9950,status:'مدفوع'},
+{id:'PAYR-026-004',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-004',basic:6000,allowance:300,deduction:0,net:6300,status:'مدفوع'},
+{id:'PAYR-026-005',period:'نوفمبر 2026',date:'2026-11-30',employeeId:'EMP-005',basic:6500,allowance:400,deduction:150,net:6750,status:'مدفوع'}
 ];
 const fmt=(n:number)=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}).format(n)+' ج.م';
 const branches=['كل الفروع','الفرع الرئيسي','فرع المعادي','فرع التجمع'];
@@ -30,7 +30,7 @@ export default function EmployeesPage(){
  const monthly=employees.filter(e=>e.status!=='موقوف').reduce((n,e)=>n+e.salary+e.allowance,0);
  const currentPayroll=payroll.filter(p=>p.period===runPeriod);
  const addEmployee=()=>{if(!form.name.trim())return;const e:Employee={...form,id:'EMP-'+String(1+Math.max(0,...employees.map(x=>Number(x.id.slice(4))))).padStart(3,'0'),salary:Number(form.salary)||0,allowance:Number(form.allowance)||0,status:'على رأس العمل'};setEmployees(old=>[e,...old]);setSelected(e);setShowAdd(false);setForm({name:'',role:'موظف',department:'التشغيل',branch:'الفرع الرئيسي',phone:'',email:'',startDate:'2026-12-10',salary:'0',allowance:'0',notes:''});};
- const runPayroll=()=>{const next=employees.filter(e=>e.status!=='موقوف').map(e=>({id:'PAYR-'+String(27+payroll.length),period:runPeriod,date:'2026-12-10',employeeId:e.id,basic:e.salary,allowance:e.allowance,deduction:0,net:e.salary+e.allowance,status:'مسودة' as const}));setPayroll(old=>[...next,...old.filter(p=>p.period!==runPeriod)]);setShowRun(false);setTab('payroll');};
+ const runPayroll=()=>{const next=employees.filter(e=>e.status!=='موقوف').map((e,i)=>({id:'PAYR-'+String(27+payroll.length+i),period:runPeriod,date:'2026-12-10',employeeId:e.id,basic:e.salary,allowance:e.allowance,deduction:0,net:e.salary+e.allowance,status:'مسودة' as const}));setPayroll(old=>[...next,...old.filter(p=>p.period!==runPeriod)]);setShowRun(false);setTab('payroll');};
  const updatePayroll=(id:string,status:'معتمد'|'مدفوع')=>setPayroll(old=>old.map(p=>p.id===id&&p.period===runPeriod?{...p,status}:p));
  const exportCsv=()=>{const rows=[['كود الموظف','الاسم','الوظيفة','الإدارة','الفرع','الهاتف','الراتب الأساسي','البدلات','الحالة'],...filtered.map(e=>[e.id,e.name,e.role,e.department,e.branch,e.phone,e.salary,e.allowance,e.status])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ganzo-employees-demo.csv';a.click();URL.revokeObjectURL(url);};
  const selectedPayroll=selected?payroll.filter(p=>p.employeeId===selected.id):[];
