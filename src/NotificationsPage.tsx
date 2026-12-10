@@ -1,0 +1,49 @@
+import { useMemo, useState } from 'react';
+import { Bell, BellRing, Check, CheckCheck, Clock3, FileCheck2, Filter, Info, Search, ShieldAlert, X, XCircle, Eye, CalendarDays } from 'lucide-react';
+import './notifications.css';
+
+type Notice = {id:string;title:string;description:string;type:'موافقة'|'تنبيه'|'معلومة';module:string;restaurant:string;branch:string;createdAt:string;priority:'عالية'|'متوسطة'|'عادية';status:'بانتظار الإجراء'|'تمت الموافقة'|'مرفوضة'|'للعلم';requester:string;amount?:string;reference:string;read:boolean;details:string};
+const seed:Notice[]=[
+{id:'APR-1048',title:'اعتماد فاتورة مشتريات',description:'فاتورة توريد خضروات من مورد الأهرام تحتاج مراجعة.',type:'موافقة',module:'المشتريات',restaurant:'مطعم تجريبي 01',branch:'الفرع الرئيسي',createdAt:'اليوم · 04:35 م',priority:'عالية',status:'بانتظار الإجراء',requester:'أحمد محمد',amount:'12,450 ج.م',reference:'PUR-0188',read:false,details:'الفاتورة تحتوي على أصناف مخزنية متعددة، ويستلزم اعتمادها مراجعة الكميات والأسعار قبل اعتماد المستند في الدورة التشغيلية.'},
+{id:'APR-1047',title:'طلب إلغاء فاتورة مبيعات',description:'طلب إلغاء فاتورة بعد إغلاق الوردية.',type:'موافقة',module:'المبيعات',restaurant:'مطعم تجريبي 02',branch:'فرع المعادي',createdAt:'اليوم · 03:58 م',priority:'عالية',status:'بانتظار الإجراء',requester:'محمود حسن',amount:'2,180 ج.م',reference:'SAL-01492',read:false,details:'طلب الإلغاء مقدم بعد إغلاق الوردية. راجع سبب الإلغاء والمستند المرتبط قبل اتخاذ القرار.'},
+{id:'APR-1046',title:'اعتماد مصروف صيانة',description:'مصروف صيانة أجهزة المطبخ في انتظار الاعتماد.',type:'موافقة',module:'المصروفات',restaurant:'مطعم تجريبي 01',branch:'فرع التجمع',createdAt:'اليوم · 02:20 م',priority:'متوسطة',status:'بانتظار الإجراء',requester:'سارة علي',amount:'3,600 ج.م',reference:'EXP-0102',read:true,details:'طلب اعتماد مصروف صيانة دوري، مرفق بوصف الخدمة وبيانات المورد في السجل التجريبي.'},
+{id:'NTF-2081',title:'مخزون صنف أقل من الحد الأدنى',description:'زيت زيتون وصل إلى مستوى إعادة الطلب المحدد.',type:'تنبيه',module:'المخزون والجرد',restaurant:'مطعم تجريبي 01',branch:'الفرع الرئيسي',createdAt:'اليوم · 01:45 م',priority:'متوسطة',status:'للعلم',requester:'النظام',reference:'ITEM-00182',read:false,details:'الكمية المتاحة أقل من حد إعادة الطلب المسجل للصنف. راجع حركة المخزون واحتياجات الفرع.'},
+{id:'NTF-2080',title:'اقتراب موعد استحقاق مورد',description:'يوجد رصيد مستحق لمورد الأهرام خلال يومين.',type:'تنبيه',module:'الموردون',restaurant:'مطعم تجريبي 02',branch:'فرع المعادي',createdAt:'أمس · 06:10 م',priority:'عادية',status:'للعلم',requester:'النظام',reference:'SUP-0031',read:true,details:'تذكير تجريبي بموعد استحقاق دفعة مورد. راجع كشف حساب المورد قبل التسوية.'},
+{id:'APR-1045',title:'اعتماد تسوية فرق جرد',description:'طلب مراجعة فرق الجرد في مخزن الفرع.',type:'موافقة',module:'المخزون والجرد',restaurant:'مطعم تجريبي 02',branch:'فرع المعادي',createdAt:'أمس · 04:05 م',priority:'متوسطة',status:'تمت الموافقة',requester:'أحمد محمد',amount:'850 ج.م',reference:'STK-0048',read:true,details:'تمت الموافقة التجريبية على طلب تسوية فرق الجرد. لا يترتب على ذلك أي تحديث فعلي للمخزون أو القيود.'},
+{id:'NTF-2079',title:'تم تجهيز تقرير الفترة',description:'تقرير الأداء الشهري التجريبي أصبح جاهزًا للعرض.',type:'معلومة',module:'التقارير',restaurant:'كل المطاعم',branch:'كل الفروع',createdAt:'أمس · 11:30 ص',priority:'عادية',status:'للعلم',requester:'النظام',reference:'RPT-2026-11',read:true,details:'إشعار معلوماتي تجريبي بأن تقرير الفترة متاح في صفحة التقارير.'}
+];
+export default function NotificationsPage(){
+ const [items,setItems]=useState(seed),[tab,setTab]=useState('الكل'),[kind,setKind]=useState('الكل'),[query,setQuery]=useState(''),[selected,setSelected]=useState<Notice|null>(null);
+ const pending=items.filter(n=>n.type==='موافقة'&&n.status==='بانتظار الإجراء').length;
+ const unread=items.filter(n=>!n.read).length;
+ const filtered=useMemo(()=>items.filter(n=>(tab==='الكل'||(tab==='الموافقات'&&n.type==='موافقة')||(tab==='التنبيهات'&&n.type!=='موافقة')||(tab==='غير المقروء'&&!n.read))&&(kind==='الكل'||n.type===kind)&&(!query||[n.title,n.description,n.module,n.restaurant,n.branch,n.reference,n.requester].join(' ').toLowerCase().includes(query.toLowerCase()))),[items,tab,kind,query]);
+ const markRead=(id:string)=>setItems(prev=>prev.map(n=>n.id===id?{...n,read:true}:n));
+ const markAll=()=>setItems(prev=>prev.map(n=>({...n,read:true})));
+ const decide=(id:string,decision:'تمت الموافقة'|'مرفوضة')=>{setItems(prev=>prev.map(n=>n.id===id?{...n,status:decision,read:true}:n));setSelected(null);};
+ return <div className="notifications-page">
+  <div className="np-demo"><ShieldAlert size={17}/><div><strong>مركز تجريبي — بيانات محلية</strong><span>الإشعارات وقرارات الموافقة هنا للعرض فقط. لن يتم اعتماد مستند أو تغيير أي رصيد أو صلاحية فعلية.</span></div></div>
+  <div className="np-kpis">
+   <div><span className="np-kpi-icon"><Bell size={17}/></span><section><small>كل الإشعارات</small><strong>{items.length.toLocaleString('ar-EG')}</strong></section></div>
+   <div><span className="np-kpi-icon orange"><FileCheck2 size={17}/></span><section><small>طلبات بانتظار الموافقة</small><strong>{pending.toLocaleString('ar-EG')}</strong></section></div>
+   <div><span className="np-kpi-icon blue"><Info size={17}/></span><section><small>غير مقروءة</small><strong>{unread.toLocaleString('ar-EG')}</strong></section></div>
+  </div>
+  <section className="np-panel">
+   <div className="np-head"><div><h3>صندوق الوارد</h3><p>التنبيهات وطلبات الاعتماد الخاصة بالمطاعم والفروع المحددة.</p></div><button className="np-button" onClick={markAll}><CheckCheck size={14}/> تحديد الكل كمقروء</button></div>
+   <div className="np-toolbar"><div className="np-tabs">{['الكل','الموافقات','التنبيهات','غير المقروء'].map(v=><button key={v} className={tab===v?'active':''} onClick={()=>setTab(v)}>{v}{v==='الموافقات'&&<b>{pending}</b>}</button>)}</div><div className="np-search"><Search size={14}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث في الإشعارات..."/></div><select value={kind} onChange={e=>setKind(e.target.value)} aria-label="نوع الإشعار"><option value="الكل">كل الأنواع</option><option value="موافقة">موافقات</option><option value="تنبيه">تنبيهات</option><option value="معلومة">معلومات</option></select></div>
+   <div className="np-list">{filtered.map(n=><article key={n.id} className={'np-item '+(!n.read?'unread':'')}>
+    <span className={'np-type-icon '+(n.type==='موافقة'?'approval':n.type==='تنبيه'?'warning':'info')}>{n.type==='موافقة'?<FileCheck2 size={17}/>:n.type==='تنبيه'?<ShieldAlert size={17}/>:<Info size={17}/>}</span>
+    <div className="np-item-main"><div className="np-item-title"><strong>{n.title}</strong>{!n.read&&<i/>}<span className={'np-priority '+(n.priority==='عالية'?'high':n.priority==='متوسطة'?'medium':'normal')}>{n.priority} الأولوية</span></div><p>{n.description}</p><div className="np-meta"><span>{n.module}</span><i>•</i><span>{n.restaurant} / {n.branch}</span><i>•</i><span>{n.createdAt}</span><i>•</i><span>{n.reference}</span></div>
+    <div className="np-item-bottom"><span className={'np-state '+(n.status==='بانتظار الإجراء'?'waiting':n.status==='تمت الموافقة'?'approved':n.status==='مرفوضة'?'rejected':'neutral')}>{n.status}</span>{n.amount&&<strong className="np-amount">{n.amount}</strong>}</div></div>
+    <div className="np-item-actions"><button className="np-icon-button" title="تحديد كمقروء" onClick={()=>markRead(n.id)}><Check size={14}/></button><button className="np-button compact" onClick={()=>{setSelected(n);markRead(n.id);}}><Eye size={13}/> التفاصيل</button></div>
+   </article>)}{filtered.length===0&&<div className="np-empty">لا توجد إشعارات مطابقة.</div>}</div>
+   <div className="np-footer">عرض {filtered.length.toLocaleString('ar-EG')} من {items.length.toLocaleString('ar-EG')} إشعارات تجريبية <span>يتم تحديد نطاق البيانات الفعلي حسب المطعم والفرع وصلاحية المستخدم عند ربط النظام.</span></div>
+  </section>
+  {selected&&<div className="np-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}><div className="np-modal" role="dialog" aria-modal="true" aria-label="تفاصيل الإشعار">
+   <div className="np-modal-head"><div><small>{selected.id} · {selected.createdAt}</small><h3>{selected.title}</h3></div><button className="np-icon-button" onClick={()=>setSelected(null)}><X size={16}/></button></div>
+   <p className="np-description">{selected.details}</p>
+   <div className="np-detail-grid"><div><small>نوع الطلب</small><strong>{selected.type}</strong></div><div><small>الأولوية</small><strong>{selected.priority}</strong></div><div><small>الوحدة</small><strong>{selected.module}</strong></div><div><small>مقدم الطلب</small><strong>{selected.requester}</strong></div><div><small>المطعم والفرع</small><strong>{selected.restaurant} · {selected.branch}</strong></div><div><small>المرجع</small><strong>{selected.reference}</strong></div>{selected.amount&&<div><small>القيمة</small><strong>{selected.amount}</strong></div>}<div><small>الحالة الحالية</small><strong>{selected.status}</strong></div></div>
+   {selected.type==='موافقة'&&selected.status==='بانتظار الإجراء'&&<div className="np-decision-note"><ShieldAlert size={15}/> القرار هنا تجريبي لتوضيح سير العمل فقط، ولا ينفذ اعتمادًا ماليًا أو تشغيليًا.</div>}
+   <div className="np-modal-actions"><button className="np-button" onClick={()=>setSelected(null)}>إغلاق</button>{selected.type==='موافقة'&&selected.status==='بانتظار الإجراء'&&<><button className="np-button reject" onClick={()=>decide(selected.id,'مرفوضة')}><XCircle size={14}/> رفض تجريبي</button><button className="np-button approve" onClick={()=>decide(selected.id,'تمت الموافقة')}><Check size={14}/> موافقة تجريبية</button></>}</div>
+  </div></div>}
+ </div>;
+}
