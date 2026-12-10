@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import JournalPage from './JournalPage';
 import ChartAccountsPage from './ChartAccountsPage';
+import TrialBalancePage from './TrialBalancePage';
 import {
   Activity, ArrowDownLeft, ArrowLeft, ArrowUpLeft, Bell, BookOpen,
   Boxes, BriefcaseBusiness, Building2, CalendarDays, ChevronDown,
@@ -130,7 +131,7 @@ function App() {
             </div>
           </div>
 
-          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : <>
+          {active === 'اليومية' ? <JournalPage /> : active === 'دليل الحسابات' ? <ChartAccountsPage /> : active === 'ميزان المراجعة' ? <TrialBalancePage /> : <>
           <div className="notice-banner">
             <div className="banner-icon"><Gauge size={18}/></div>
             <div><strong>نظرة عامة على أعمالك</strong><span>الأرقام والعمليات المعروضة حاليًا بيانات تجريبية لتصميم الواجهة.</span></div>
