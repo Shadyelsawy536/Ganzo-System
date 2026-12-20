@@ -430,3 +430,57 @@
 @media(max-width:760px){.rb-intro{align-items:flex-start;flex-direction:column}.rb-actions{width:100%}.rb-actions .btn{flex:1;justify-content:center}.rb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-layout{grid-template-columns:1fr}.rb-tree{max-height:360px;overflow:auto}.rb-branch-row{grid-template-columns:34px minmax(0,1fr) auto}.rb-branch-contact{grid-column:2/-1}.rb-branch-row .rb-toggle{grid-column:2/-1}.rb-status{justify-self:start}}
 @media(max-width:560px){.rb-kpis>div{padding:10px}.rb-kpis strong{font-size:14px}.rb-detail{padding:0 10px 12px}.rb-detail-top{gap:8px}.rb-detail-name h3{font-size:12px}.rb-tabs button{flex:1;justify-content:center;padding:9px 4px;font-size:8px}.rb-info-grid{gap:7px}.rb-info-grid>div{padding:9px}.rb-branch-cards{grid-template-columns:1fr}.rb-section-title{align-items:flex-start}.rb-settings-grid,.rb-form{grid-template-columns:1fr}.rb-form .wide{grid-column:auto}.rb-save-row{align-items:flex-start;flex-direction:column}.rb-save-row .btn{width:100%;justify-content:center}}
 @media print{.rb-intro,.rb-demo,.rb-actions,.rb-tree,.rb-tabs,.rb-toggle,.rb-modal{display:none!important}.rb-layout{display:block}.rb-detail{box-shadow:none}}
+
+
+/* Global readability pass — larger, high-contrast working UI */
+:root {
+  --text-primary: #111111;
+  --text-secondary: #252525;
+}
+.page-content {
+  color: #111111;
+  font-size: 14px;
+}
+.page-content :is(h1,h2) {
+  color: #111111;
+  font-size: 22px;
+  font-weight: 750;
+}
+.page-content :is(h3,h4) {
+  color: #111111;
+  font-size: 16px;
+  font-weight: 700;
+}
+.page-content :is(p, label, th, td, small, input, select, textarea) {
+  color: #111111;
+}
+.page-content :is(p, label, th, td, small) {
+  font-size: max(12px, 1em);
+}
+.page-content :is(input, select, textarea) {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+}
+.page-content table th {
+  font-weight: 750;
+}
+.page-content table td {
+  font-weight: 600;
+}
+.page-content :is(.kpi-value,.kpi-card strong,.panel strong) {
+  color: #111111;
+  font-weight: 750;
+}
+.page-content :is(.journal-modal,.modal-heading,.journal-form-grid,.sales-modal,.purchase-modal) {
+  color: #111111;
+}
+.page-content :is(.journal-form-grid label,.modal-heading h3,.modal-heading p) {
+  color: #111111;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .page-content { font-size: 14px; }
+  .page-content :is(th,td,label,p,small) { font-size: max(12px, 1em); }
+  .page-content :is(input,select,textarea) { min-height: 42px; font-size: 14px; }
+}
